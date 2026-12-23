@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mary's 5th Birthday — Princess Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-locked">
+  <!-- Ambient desktop stage background -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <!-- Interactive golden pixie-dust, petals & confetti canvas -->
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       STAGE 1: ANIMATED EMBOSSED ENVELOPE COVER
+       ========================================================= -->
+  <div id="envelope-cover" class="envelope-cover" role="dialog" aria-label="Birthday Invitation Envelope">
+    <div class="envelope-stage">
+      <div class="envelope-shell" id="envelope-shell">
+        <div class="envelope-silk-sheen" aria-hidden="true"></div>
+        <div class="envelope-inner-glow" aria-hidden="true"></div>
+
+        <!-- Intricate embossed floral scrollwork SVG layer -->
+        <svg class="envelope-emboss envelope-emboss--bottom" viewBox="0 0 400 260" aria-hidden="true">
+          <defs>
+            <linearGradient id="embossLight" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fffafd" stop-opacity="0.98" />
+              <stop offset="50%" stop-color="#f7cdd7" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#c98596" stop-opacity="0.6" />
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#embossLight)" stroke-width="2.2" stroke-linecap="round">
+            <path d="M200 108 C172 132, 162 165, 200 198 C238 165, 228 132, 200 108 Z" />
+            <path d="M200 198 C158 198, 128 162, 106 194 C132 222, 174 220, 200 198 Z" />
+            <path d="M200 198 C242 198, 272 162, 294 194 C268 222, 226 220, 200 198 Z" />
+            <path d="M156 218 C130 238, 90 234, 80 206 C104 205, 132 214, 156 218 Z" />
+            <path d="M244 218 C270 238, 310 234, 320 206 C296 205, 268 214, 244 218 Z" />
+            <path d="M122 174 C98 152, 74 166, 86 186 C96 200, 114 188, 122 174 Z" opacity="0.7" />
+            <path d="M278 174 C302 152, 326 166, 314 186 C304 200, 286 188, 278 174 Z" opacity="0.7" />
+            <circle cx="200" cy="154" r="11" />
+            <circle cx="200" cy="154" r="4" fill="#fff8fa" opacity="0.55" />
+            <circle cx="152" cy="182" r="5" />
+            <circle cx="248" cy="182" r="5" />
+            <path d="M168 232 Q200 250 232 232" />
+            <path d="M132 239 Q200 260 268 239" opacity="0.7" />
+          </g>
+        </svg>
+
+        <!-- Left, right & bottom envelope flaps -->
+        <div class="envelope-flap envelope-flap--left"></div>
+        <div class="envelope-flap envelope-flap--right"></div>
+        <div class="envelope-flap envelope-flap--bottom"></div>
+
+        <!-- Top folding flap with embossed crown & floral filigree -->
+        <div class="envelope-flap envelope-flap--top" id="envelope-top-flap">
+          <div class="flap-face flap-face--front">
+            <svg class="envelope-emboss envelope-emboss--top" viewBox="0 0 400 260" aria-hidden="true">
+              <g fill="none" stroke="#fff8fa" stroke-width="2" stroke-linecap="round" opacity="0.92">
+                <path d="M178 44 L186 24 L200 35 L214 24 L222 44 Z" />
+                <circle cx="186" cy="21" r="2.6" fill="#fff8fa" />
+                <circle cx="200" cy="17" r="3.2" fill="#fff8fa" />
+                <circle cx="214" cy="21" r="2.6" fill="#fff8fa" />
+                <path d="M200 54 C170 60, 145 85, 130 62 C115 44, 88 60, 102 82 C120 105, 165 92, 200 112" />
+                <path d="M200 54 C230 60, 255 85, 270 62 C285 44, 312 60, 298 82 C280 105, 235 92, 200 112" />
+                <path d="M150 112 C168 128, 184 140, 200 165 C216 140, 232 128, 250 112" />
+                <circle cx="200" cy="84" r="11" />
+                <circle cx="165" cy="88" r="5" />
+                <circle cx="235" cy="88" r="5" />
+                <path d="M24 14 L200 206 L376 14" stroke-dasharray="2 9" stroke-width="2.5" opacity="0.75" />
+              </g>
+            </svg>
+          </div>
+          <div class="flap-face flap-face--back"></div>
+        </div>
+
+        <!-- Satin Pink Ribbon Bow Behind the Seal -->
+        <div class="satin-bow" aria-hidden="true">
+          <svg viewBox="0 0 360 280" class="satin-bow-svg">
+            <defs>
+              <linearGradient id="ribbonMain" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffe2ea" />
+                <stop offset="35%" stop-color="#f3b2c3" />
+                <stop offset="70%" stop-color="#dc889e" />
+                <stop offset="100%" stop-color="#f8ccd7" />
+              </linearGradient>
+              <linearGradient id="ribbonHighlight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82" />
+                <stop offset="50%" stop-color="#f5b8c8" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="#b9677d" stop-opacity="0.5" />
+              </linearGradient>
+              <filter id="softDrop" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#7c4252" flood-opacity="0.34" />
+              </filter>
+            </defs>
+            <g filter="url(#softDrop)">
+              <path d="M168 115 C140 165, 108 215, 65 256 L104 244 L116 266 C142 212, 162 165, 178 122 Z" fill="url(#ribbonMain)" />
+              <path d="M192 115 C220 165, 252 215, 295 256 L256 244 L244 266 C218 212, 198 165, 182 122 Z" fill="url(#ribbonMain)" />
+              <path d="M170 105 C110 42, 24 62, 34 114 C42 152, 118 134, 170 112 Z" fill="url(#ribbonMain)" />
+              <path d="M162 106 C115 62, 54 78, 60 108 C65 130, 118 120, 162 110 Z" fill="url(#ribbonHighlight)" />
+              <path d="M190 105 C250 42, 336 62, 326 114 C318 152, 242 134, 190 112 Z" fill="url(#ribbonMain)" />
+              <path d="M198 106 C245 62, 306 78, 300 108 C295 130, 242 120, 198 110 Z" fill="url(#ribbonHighlight)" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Interactive Gold Wax Seal with Birthday Cake + Gems -->
+        <button
+          id="wax-seal-btn"
+          class="wax-seal-btn"
+          type="button"
+          aria-label="Tap wax seal to open Mary's 5th Birthday invitation"
+        >
+          <span class="wax-seal-pulse" aria-hidden="true"></span>
+          <span class="wax-seal-pulse wax-seal-pulse--delay" aria-hidden="true"></span>
+          <span class="wax-seal-sheen" aria-hidden="true"></span>
+          <svg viewBox="0 0 180 180" class="wax-seal-svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="goldSealGrad" cx="38%" cy="32%" r="70%">
+                <stop offset="0%" stop-color="#fff6d4" />
+                <stop offset="35%" stop-color="#ecc774" />
+                <stop offset="72%" stop-color="#c9933b" />
+                <stop offset="100%" stop-color="#9e6d22" />
+              </radialGradient>
+              <radialGradient id="sealInnerGrad" cx="42%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fce9b4" />
+                <stop offset="60%" stop-color="#dfb25a" />
+                <stop offset="100%" stop-color="#b47e2c" />
+              </radialGradient>
+              <linearGradient id="rubyPink" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffb4cd" />
+                <stop offset="50%" stop-color="#e35385" />
+                <stop offset="100%" stop-color="#9d204b" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M90 10 C112 8, 134 17, 150 32 C166 47, 173 70, 171 92 C170 116, 158 139, 141 153 C124 167, 101 173, 79 169 C57 166, 36 154, 24 135 C12 117, 8 92, 13 70 C18 48, 34 29, 53 19 C65 13, 78 11, 90 10 Z"
+              fill="url(#goldSealGrad)"
+              stroke="#fff3c7"
+              stroke-width="1.5"
+            />
+            <circle cx="90" cy="90" r="64" fill="url(#sealInnerGrad)" stroke="#a67222" stroke-width="2" />
+            <circle cx="90" cy="90" r="59" fill="none" stroke="#fff0bf" stroke-width="2.5" stroke-dasharray="2 7.2" stroke-linecap="round" />
+            <g fill="#f7d683" stroke="#9d6c22" stroke-width="1.4" stroke-linejoin="round">
+              <ellipse cx="90" cy="122" rx="34" ry="5" fill="#ffe7a5" />
+              <rect x="64" y="101" width="52" height="19" rx="3" />
+              <path d="M64 106 Q72 113 80 106 T96 106 T112 106 L116 106" fill="none" stroke="#fff5cc" stroke-width="2" />
+              <rect x="72" y="84" width="36" height="17" rx="3" />
+              <path d="M72 89 Q79 95 86 89 T100 89 T108 89" fill="none" stroke="#fff5cc" stroke-width="1.8" />
+              <rect x="79" y="69" width="22" height="15" rx="2.5" />
+              <rect x="83" y="57" width="3" height="12" rx="1" fill="#fff2c2" />
+              <rect x="88.5" y="54" width="3" height="15" rx="1" fill="#fff2c2" />
+              <rect x="94" y="57" width="3" height="12" rx="1" fill="#fff2c2" />
+              <path d="M84.5 50 C86.5 53, 86.5 56, 84.5 56 C82.5 56, 82.5 53, 84.5 50 Z" fill="#fff8d6" stroke="#d48a29" />
+              <path d="M90 46 C92 50, 92 53, 90 53 C88 53, 88 50, 90 46 Z" fill="#fff8d6" stroke="#d48a29" />
+              <path d="M95.5 50 C97.5 53, 97.5 56, 95.5 56 C93.5 56, 93.5 53, 95.5 50 Z" fill="#fff8d6" stroke="#d48a29" />
+            </g>
+            <path
+              d="M90 158 C82 151, 77 145, 81 139 C84 135, 89 137, 90 140 C91 137, 96 135, 99 139 C103 145, 98 151, 90 158 Z"
+              fill="url(#rubyPink)"
+              stroke="#fff0c0"
+              stroke-width="1.8"
+            />
+          </svg>
+        </button>
+
+        <!-- Animated Shimmering Pink Butterfly Perched on the Seal -->
+        <div class="envelope-butterfly" id="envelope-butterfly" aria-hidden="true">
+          <svg viewBox="0 0 120 110" class="butterfly-svg">
+            <defs>
+              <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff4f7" />
+                <stop offset="40%" stop-color="#f7b7c8" />
+                <stop offset="85%" stop-color="#dc7a96" />
+                <stop offset="100%" stop-color="#f3c782" />
+              </linearGradient>
+            </defs>
+            <g class="wing wing--left">
+              <path d="M58 52 C42 20, 8 18, 14 48 C18 68, 44 64, 58 58 Z" fill="url(#wingGrad)" stroke="#e4be73" stroke-width="1.8" />
+              <path d="M58 58 C38 66, 20 88, 34 98 C46 105, 56 80, 58 62 Z" fill="url(#wingGrad)" stroke="#e4be73" stroke-width="1.5" />
+              <circle cx="32" cy="44" r="4" fill="#fff7fa" opacity="0.7" />
+              <circle cx="40" cy="80" r="2.5" fill="#fff7fa" opacity="0.7" />
+            </g>
+            <g class="wing wing--right">
+              <path d="M62 52 C78 20, 112 18, 106 48 C102 68, 76 64, 62 58 Z" fill="url(#wingGrad)" stroke="#e4be73" stroke-width="1.8" />
+              <path d="M62 58 C82 66, 100 88, 86 98 C74 105, 64 80, 62 62 Z" fill="url(#wingGrad)" stroke="#e4be73" stroke-width="1.5" />
+              <circle cx="88" cy="44" r="4" fill="#fff7fa" opacity="0.7" />
+              <circle cx="80" cy="80" r="2.5" fill="#fff7fa" opacity="0.7" />
+            </g>
+            <ellipse cx="60" cy="58" rx="3.2" ry="15" fill="#d9a653" />
+            <path d="M59 44 Q52 30 46 28" fill="none" stroke="#c8923f" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M61 44 Q68 30 74 28" fill="none" stroke="#c8923f" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <p class="tap-hint" id="tap-hint">Tap the seal to open ✨</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STAGE 2+: MAIN BIRTHDAY INVITATION EXPERIENCE
+       ========================================================= -->
+  <main id="invitation-page" class="invitation-page" aria-hidden="true">
+
+    <!-- 1. HERO: CURTAINS, GARLANDS, TITLE & PORTRAIT -->
+    <header class="hero-section">
+      <!-- Draped Silk Pink Curtains -->
+      <div class="curtain curtain--left" aria-hidden="true">
+        <svg viewBox="0 0 180 340" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="curtainL" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#e59fb1" />
+              <stop offset="30%" stop-color="#f9d8e1" />
+              <stop offset="62%" stop-color="#dc93a6" />
+              <stop offset="100%" stop-color="#f5c6d2" />
+            </linearGradient>
+          </defs>
+          <path d="M0 0 L175 0 C140 70, 95 110, 52 165 C42 220, 55 290, 28 340 L0 340 Z" fill="url(#curtainL)" opacity="0.95" />
+          <path d="M0 0 L125 0 C95 65, 68 100, 32 150" fill="none" stroke="#fff3f6" stroke-width="2.2" opacity="0.78" />
+          <path d="M22 0 C18 85, 16 185, 10 335" fill="none" stroke="#b96d82" stroke-width="2" opacity="0.32" />
+        </svg>
+      </div>
+      <div class="curtain curtain--right" aria-hidden="true">
+        <svg viewBox="0 0 180 340" preserveAspectRatio="none">
+          <path d="M180 0 L5 0 C40 70, 85 110, 128 165 C138 220, 125 290, 152 340 L180 340 Z" fill="url(#curtainL)" opacity="0.95" />
+          <path d="M180 0 L55 0 C85 65, 112 100, 148 150" fill="none" stroke="#fff3f6" stroke-width="2.2" opacity="0.78" />
+          <path d="M158 0 C162 85, 164 185, 170 335" fill="none" stroke="#b96d82" stroke-width="2" opacity="0.32" />
+        </svg>
+      </div>
+
+      <!-- Top Floral Rose & Gold Garland -->
+      <div class="top-garland" aria-hidden="true">
+        <svg viewBox="0 0 440 120" class="garland-svg">
+          <path d="M-10 22 Q110 78 220 34 Q330 78 450 22" fill="none" stroke="#d5a654" stroke-width="2.5" opacity="0.85" />
+          <path d="M-10 18 Q110 68 220 26 Q330 68 450 18" fill="none" stroke="#e9b5c3" stroke-width="1.5" stroke-dasharray="4 6" />
+          <g transform="translate(52, 34)">
+            <circle cx="0" cy="0" r="14" fill="#f2a7b8" />
+            <circle cx="-4" cy="-2" r="8" fill="#f9cbd5" />
+            <circle cx="14" cy="6" r="10" fill="#e58fa3" />
+            <ellipse cx="-16" cy="4" rx="9" ry="4" transform="rotate(-25 -16 4)" fill="#b9caa9" opacity="0.85" />
+          </g>
+          <g transform="translate(220, 28)">
+            <circle cx="0" cy="0" r="15" fill="#f2a7b8" />
+            <circle cx="2" cy="-2" r="9" fill="#fad6de" />
+            <circle cx="-15" cy="5" r="9" fill="#e692a6" />
+            <circle cx="15" cy="5" r="9" fill="#e692a6" />
+            <ellipse cx="-24" cy="-2" rx="9" ry="4" transform="rotate(15 -24 -2)" fill="#b9caa9" opacity="0.85" />
+            <ellipse cx="24" cy="-2" rx="9" ry="4" transform="rotate(-15 24 -2)" fill="#b9caa9" opacity="0.85" />
+          </g>
+          <g transform="translate(388, 34)">
+            <circle cx="0" cy="0" r="14" fill="#f2a7b8" />
+            <circle cx="4" cy="-2" r="8" fill="#f9cbd5" />
+            <circle cx="-14" cy="6" r="10" fill="#e58fa3" />
+            <ellipse cx="16" cy="4" rx="9" ry="4" transform="rotate(25 16 4)" fill="#b9caa9" opacity="0.85" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Ornate Gold & Pink Title -->
+      <div class="hero-title-wrap">
+        <h1 class="hero-name">Mary’s</h1>
+        <p class="hero-subtitle">5th Birthday</p>
+      </div>
+
+      <!-- Interactive Oval Gold Filigree Portrait Frame -->
+      <div class="portrait-stage" id="portrait-stage">
+        <div class="portrait-halo" aria-hidden="true"></div>
+
+        <button
+          type="button"
+          class="portrait-butterfly portrait-butterfly--tl interactive-butterfly"
+          aria-label="Flutter butterfly sparkle"
+        >
+          <svg viewBox="0 0 60 55" width="46" height="42">
+            <path d="M29 26 C18 8, 2 10, 6 26 C9 37, 22 33, 29 30 Z" fill="#f5b8c8" stroke="#d4a34c" stroke-width="1.3" />
+            <path d="M31 26 C42 8, 58 10, 54 26 C51 37, 38 33, 31 30 Z" fill="#f5b8c8" stroke="#d4a34c" stroke-width="1.3" />
+            <path d="M29 30 C19 36, 11 48, 20 51 C26 53, 29 40, 29 32 Z" fill="#e894aa" stroke="#d4a34c" stroke-width="1.1" />
+            <path d="M31 30 C41 36, 49 48, 40 51 C34 53, 31 40, 31 32 Z" fill="#e894aa" stroke="#d4a34c" stroke-width="1.1" />
+            <ellipse cx="30" cy="30" rx="1.8" ry="8" fill="#c79039" />
+          </svg>
+        </button>
+
+        <div class="portrait-frame" id="portrait-frame" title="Tap for fairy dust!">
+          <svg class="portrait-ribbon-left" viewBox="0 0 90 220" aria-hidden="true">
+            <path d="M60 12 C18 55, 16 105, 58 145 C82 168, 72 195, 32 212" fill="none" stroke="url(#ribbonMain)" stroke-width="16" stroke-linecap="round" opacity="0.92" />
+            <path d="M60 12 C18 55, 16 105, 58 145" fill="none" stroke="#fff6f8" stroke-width="3" stroke-linecap="round" opacity="0.65" />
+          </svg>
+
+          <div class="portrait-oval-inner">
+            <img
+              src="assets/girl-portrait.jpg"
+              alt="Mary smiling in a white tulle dress and pearl tiara"
+              class="portrait-img"
+            />
+          </div>
+
+          <svg class="portrait-filigree" viewBox="0 0 300 380" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldFrameGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff1bd" />
+                <stop offset="30%" stop-color="#dfaf52" />
+                <stop offset="65%" stop-color="#b47b27" />
+                <stop offset="100%" stop-color="#f7da88" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="150" cy="190" rx="122" ry="164" fill="none" stroke="url(#goldFrameGrad)" stroke-width="9" />
+            <ellipse cx="150" cy="190" rx="131" ry="173" fill="none" stroke="url(#goldFrameGrad)" stroke-width="2.5" stroke-dasharray="3 8" />
+            <path d="M126 24 L134 8 L150 18 L166 8 L174 24 Z" fill="url(#goldFrameGrad)" stroke="#9a681f" stroke-width="1.2" />
+            <circle cx="150" cy="6" r="3.5" fill="#fff0b8" />
+            <path d="M116 355 Q150 374 184 355" fill="none" stroke="url(#goldFrameGrad)" stroke-width="5" stroke-linecap="round" />
+            <circle cx="150" cy="364" r="5" fill="#ea7b9c" stroke="#f8d986" stroke-width="2" />
+          </svg>
+
+          <svg class="portrait-bow-br" viewBox="0 0 120 110" aria-hidden="true">
+            <path d="M56 54 C30 22, 6 38, 18 58 C28 72, 46 62, 56 58 Z" fill="#f3b2c3" stroke="#df8ca2" stroke-width="1.2" />
+            <path d="M62 54 C88 22, 112 38, 100 58 C90 72, 72 62, 62 58 Z" fill="#f3b2c3" stroke="#df8ca2" stroke-width="1.2" />
+            <path d="M55 60 L34 102 L48 96 L58 64 Z" fill="#e99fb2" />
+            <path d="M63 60 L84 102 L70 96 L60 64 Z" fill="#e99fb2" />
+            <circle cx="59" cy="57" r="7" fill="#f7c8d4" stroke="#d9879d" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <button
+          type="button"
+          class="portrait-butterfly portrait-butterfly--br interactive-butterfly"
+          aria-label="Flutter butterfly sparkle"
+        >
+          <svg viewBox="0 0 60 55" width="40" height="36">
+            <path d="M29 26 C18 8, 2 10, 6 26 C9 37, 22 33, 29 30 Z" fill="#f5b8c8" stroke="#d4a34c" stroke-width="1.3" />
+            <path d="M31 26 C42 8, 58 10, 54 26 C51 37, 38 33, 31 30 Z" fill="#f5b8c8" stroke="#d4a34c" stroke-width="1.3" />
+            <path d="M29 30 C19 36, 11 48, 20 51 C26 53, 29 40, 29 32 Z" fill="#e894aa" stroke="#d4a34c" stroke-width="1.1" />
+            <path d="M31 30 C41 36, 49 48, 40 51 C34 53, 31 40, 31 32 Z" fill="#e894aa" stroke="#d4a34c" stroke-width="1.1" />
+            <ellipse cx="30" cy="30" rx="1.8" ry="8" fill="#c79039" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scroll Down Prompt -->
+      <a href="#date-section" class="scroll-cue">
+        <span class="scroll-cue-text">Scroll down</span>
+        <span class="scroll-cue-chevron" aria-hidden="true">⌄</span>
+      </a>
+    </header>
+
+    <!-- 2. THE DATE & PERSONAL LETTER -->
+    <section id="date-section" class="section date-section reveal-section">
+      <h2 class="section-heading">The Date</h2>
+
+      <div class="date-cards" aria-label="March 18, 2027">
+        <button type="button" class="date-card-wrap interactive-date-card" data-note="523.25" aria-label="Day 18">
+          <span class="date-card">18</span>
+          <span class="date-label">DAY</span>
+        </button>
+        <button type="button" class="date-card-wrap interactive-date-card" data-note="587.33" aria-label="Month March">
+          <span class="date-card date-card--month">MARCH</span>
+          <span class="date-label">MONTH</span>
+        </button>
+        <button type="button" class="date-card-wrap interactive-date-card" data-note="698.46" aria-label="Year 2027">
+          <span class="date-card">2027</span>
+          <span class="date-label">YEAR</span>
+        </button>
+      </div>
+
+      <!-- Open Pink Envelope Holding the Interactive Personal Letter -->
+      <div class="letter-envelope-wrap is-pulled" id="letter-envelope-wrap">
+        <div class="letter-envelope-back"></div>
+
+        <article class="letter-paper" id="letter-paper">
+          <p class="letter-greeting">Dear family and friends,</p>
+          <p>
+            Get ready for a day filled with magic, laughter, sweet surprises and endless fun! Our little princess, Mary, is turning five!
+          </p>
+          <p>
+            Let’s celebrate this special day with big smiles, happy hearts and unforgettable memories.
+          </p>
+          <div class="letter-mini-seal" aria-hidden="true">
+            <svg viewBox="0 0 60 60" width="44" height="44">
+              <circle cx="30" cy="30" r="26" fill="#f3c5d2" stroke="#d5a454" stroke-width="2.5" />
+              <circle cx="30" cy="30" r="21" fill="none" stroke="#fff3d2" stroke-width="1.2" stroke-dasharray="2 3" />
+              <rect x="20" y="30" width="20" height="10" rx="2" fill="#e4b362" />
+              <rect x="24" y="23" width="12" height="7" rx="1.5" fill="#f2ca7d" />
+              <line x1="30" y1="16" x2="30" y2="23" stroke="#fff6d6" stroke-width="2" />
+              <circle cx="30" cy="14" r="2" fill="#ffefb0" />
+            </svg>
+          </div>
+        </article>
+
+        <div class="letter-envelope-front">
+          <svg viewBox="0 0 360 155" preserveAspectRatio="none" class="letter-pocket-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="pocketPink" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7c8d5" />
+                <stop offset="100%" stop-color="#e399ad" />
+              </linearGradient>
+              <linearGradient id="pocketGold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#d5a045" />
+                <stop offset="50%" stop-color="#fbe39c" />
+                <stop offset="100%" stop-color="#c38b31" />
+              </linearGradient>
+            </defs>
+            <polygon points="0,0 180,96 0,155" fill="#f2b9c8" />
+            <polygon points="360,0 180,96 360,155" fill="#ebaebb" />
+            <polygon points="0,155 180,72 360,155" fill="url(#pocketPink)" />
+            <polyline points="0,154 180,72 360,154" fill="none" stroke="url(#pocketGold)" stroke-width="3.5" />
+            <polyline points="0,0 180,94 360,0" fill="none" stroke="url(#pocketGold)" stroke-width="2.5" opacity="0.8" />
+          </svg>
+          <button
+            type="button"
+            class="heart-clasp"
+            id="heart-clasp-btn"
+            aria-label="Toggle personal letter pull-out animation"
+            title="Tap to tuck or pull out letter"
+          >
+            <svg viewBox="0 0 68 60" width="56" height="48">
+              <path
+                d="M34 52 C14 38, 6 24, 14 14 C21 6, 31 11, 34 18 C37 11, 47 6, 54 14 C62 24, 54 38, 34 52 Z"
+                fill="url(#rubyPink)"
+                stroke="#f5d27a"
+                stroke-width="3.5"
+              />
+              <ellipse cx="23" cy="20" rx="4" ry="2.2" transform="rotate(-30 23 20)" fill="#ffffff" opacity="0.65" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PARTY TIMELINE -->
+    <section class="section timeline-section reveal-section">
+      <h2 class="section-heading">Party Timeline</h2>
+      <p class="section-whisper">Tap any moment to peek at the magic</p>
+
+      <div class="timeline-track">
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <!-- 2:00PM -->
+        <button type="button" class="timeline-item" data-detail="Red-carpet fairy welcome, sparkling berry lemonade, and tiaras for every little guest.">
+          <span class="timeline-time">2:00PM</span>
+          <span class="timeline-node timeline-node--crown" aria-hidden="true">
+            <svg viewBox="0 0 28 22" width="22" height="18">
+              <path d="M3 18 L5 6 L10 12 L14 4 L18 12 L23 6 L25 18 Z" fill="#e9c068" stroke="#9e6d21" stroke-width="1.3" />
+            </svg>
+          </span>
+          <span class="timeline-detail">
+            <span class="timeline-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 48" width="46" height="34">
+                <path d="M30 22 C16 4, 2 14, 10 26 C16 34, 25 28, 30 24 Z" fill="#f3a8bc" stroke="#cf7890" stroke-width="1.3" />
+                <path d="M34 22 C48 4, 62 14, 54 26 C48 34, 39 28, 34 24 Z" fill="#f3a8bc" stroke="#cf7890" stroke-width="1.3" />
+                <path d="M29 25 L19 44 L27 40 L31 27 Z" fill="#e78ea6" />
+                <path d="M35 25 L45 44 L37 40 L33 27 Z" fill="#e78ea6" />
+                <circle cx="32" cy="23" r="4.5" fill="#fbd2dc" stroke="#cf7890" stroke-width="1.2" />
+              </svg>
+            </span>
+            <span class="timeline-text-col">
+              <span class="timeline-label">Arrival &amp; Welcome</span>
+              <span class="timeline-extra" hidden></span>
+            </span>
+          </span>
+        </button>
+
+        <!-- 2:30PM -->
+        <button type="button" class="timeline-item" data-detail="Make a wish with Mary around her 3-tier strawberry & vanilla princess castle cake.">
+          <span class="timeline-time">2:30PM</span>
+          <span class="timeline-node timeline-node--crown" aria-hidden="true">
+            <svg viewBox="0 0 28 22" width="22" height="18">
+              <path d="M3 18 L5 6 L10 12 L14 4 L18 12 L23 6 L25 18 Z" fill="#e9c068" stroke="#9e6d21" stroke-width="1.3" />
+            </svg>
+          </span>
+          <span class="timeline-detail">
+            <span class="timeline-icon" aria-hidden="true">
+              <svg viewBox="0 0 56 56" width="44" height="44">
+                <ellipse cx="28" cy="49" rx="20" ry="3.5" fill="#dfaa54" />
+                <rect x="13" y="36" width="30" height="12" rx="2" fill="#f7c1cf" stroke="#d58098" stroke-width="1.2" />
+                <rect x="17" y="25" width="22" height="11" rx="2" fill="#fbd6df" stroke="#d58098" stroke-width="1.2" />
+                <rect x="21" y="16" width="14" height="9" rx="2" fill="#f7c1cf" stroke="#d58098" stroke-width="1.2" />
+                <line x1="28" y1="8" x2="28" y2="16" stroke="#e4b45e" stroke-width="2" />
+                <circle cx="28" cy="6.5" r="2.2" fill="#ffdf76" />
+              </svg>
+            </span>
+            <span class="timeline-text-col">
+              <span class="timeline-label">Cake &amp; treats</span>
+              <span class="timeline-extra" hidden></span>
+            </span>
+          </span>
+        </button>
+
+        <!-- 3:30PM -->
+        <button type="button" class="timeline-item" data-detail="Enchanted garden treasure hunt, bubble garden, and royal musical chairs.">
+          <span class="timeline-time">3:30PM</span>
+          <span class="timeline-node timeline-node--pearl" aria-hidden="true"></span>
+          <span class="timeline-detail">
+            <span class="timeline-icon" aria-hidden="true">
+              <svg viewBox="0 0 56 56" width="44" height="44">
+                <rect x="12" y="22" width="32" height="24" rx="2.5" fill="#f5b3c4" stroke="#cf7890" stroke-width="1.3" />
+                <rect x="10" y="16" width="36" height="7" rx="2" fill="#fbd2dc" stroke="#cf7890" stroke-width="1.3" />
+                <rect x="25" y="16" width="6" height="30" fill="#e6c06d" />
+                <path d="M28 16 C20 6, 12 12, 20 16 Z" fill="#e6c06d" stroke="#b5832d" stroke-width="1" />
+                <path d="M28 16 C36 6, 44 12, 36 16 Z" fill="#e6c06d" stroke="#b5832d" stroke-width="1" />
+              </svg>
+            </span>
+            <span class="timeline-text-col">
+              <span class="timeline-label">Games &amp; activities</span>
+              <span class="timeline-extra" hidden></span>
+            </span>
+          </span>
+        </button>
+
+        <!-- 5:00PM -->
+        <button type="button" class="timeline-item" data-detail="Golden-hour portraits beneath the floral archway with instant keepsake prints.">
+          <span class="timeline-time">5:00PM</span>
+          <span class="timeline-node timeline-node--crown" aria-hidden="true">
+            <svg viewBox="0 0 28 22" width="22" height="18">
+              <path d="M3 18 L5 6 L10 12 L14 4 L18 12 L23 6 L25 18 Z" fill="#e9c068" stroke="#9e6d21" stroke-width="1.3" />
+            </svg>
+          </span>
+          <span class="timeline-detail">
+            <span class="timeline-icon" aria-hidden="true">
+              <svg viewBox="0 0 56 48" width="44" height="38">
+                <rect x="8" y="14" width="40" height="26" rx="5" fill="#f7c4d1" stroke="#b58234" stroke-width="1.5" />
+                <path d="M18 14 L21 8 L35 8 L38 14 Z" fill="#ecc774" stroke="#b58234" stroke-width="1.3" />
+                <circle cx="28" cy="27" r="9" fill="#fff7f9" stroke="#b58234" stroke-width="2" />
+                <circle cx="28" cy="27" r="5" fill="#db8ca2" />
+                <circle cx="41" cy="20" r="2" fill="#e6a64c" />
+              </svg>
+            </span>
+            <span class="timeline-text-col">
+              <span class="timeline-label">Photos &amp; memories</span>
+              <span class="timeline-extra" hidden></span>
+            </span>
+          </span>
+        </button>
+
+        <!-- 6:00PM -->
+        <button type="button" class="timeline-item" data-detail="Satin ribbon gift bags filled with sweet treats, stickers, and star wands.">
+          <span class="timeline-time">6:00PM</span>
+          <span class="timeline-node timeline-node--crown" aria-hidden="true">
+            <svg viewBox="0 0 28 22" width="22" height="18">
+              <path d="M3 18 L5 6 L10 12 L14 4 L18 12 L23 6 L25 18 Z" fill="#e9c068" stroke="#9e6d21" stroke-width="1.3" />
+            </svg>
+          </span>
+          <span class="timeline-detail">
+            <span class="timeline-icon" aria-hidden="true">
+              <svg viewBox="0 0 56 56" width="44" height="44">
+                <polygon points="12,44 24,18 38,32" fill="#f4aec0" stroke="#c78b36" stroke-width="1.5" stroke-linejoin="round" />
+                <line x1="20" y1="27" x2="31" y2="38" stroke="#f7da88" stroke-width="2.5" />
+                <circle cx="36" cy="14" r="2.5" fill="#e9c168" />
+                <circle cx="44" cy="22" r="2" fill="#ea8da5" />
+                <circle cx="29" cy="10" r="2" fill="#ea8da5" />
+                <path d="M34 20 Q41 13 46 15" fill="none" stroke="#e3b75c" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M38 26 Q46 24 48 29" fill="none" stroke="#e790a7" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="timeline-text-col">
+              <span class="timeline-label">Goodies Bags</span>
+              <span class="timeline-extra" hidden></span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. COUNTDOWN BOX -->
+    <section class="section countdown-section reveal-section">
+      <div class="ornate-gold-box">
+        <span class="corner-flourish corner-flourish--tl" aria-hidden="true"></span>
+        <span class="corner-flourish corner-flourish--tr" aria-hidden="true"></span>
+        <span class="corner-flourish corner-flourish--bl" aria-hidden="true"></span>
+        <span class="corner-flourish corner-flourish--br" aria-hidden="true"></span>
+
+        <h2 class="section-heading section-heading--compact">The Celebration Begins In</h2>
+
+        <div class="countdown-grid" id="countdown-timer" aria-live="polite">
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-minutes">00</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-num countdown-num--pulse" id="cd-seconds">00</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ANIMATED CASTLE DOORS & THE VENUE -->
+    <section class="section castle-venue-section reveal-section" id="castle-section">
+      <div class="castle-stage" id="castle-stage" title="Scroll or tap castle gates to open">
+        <!-- Rich Fairytale Pink & Gold Castle Facade -->
+        <svg class="castle-facade-svg" viewBox="0 0 420 450" aria-hidden="true">
+          <defs>
+            <linearGradient id="castleWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff2f6" />
+              <stop offset="55%" stop-color="#f9d8e1" />
+              <stop offset="100%" stop-color="#eec0cc" />
+            </linearGradient>
+            <linearGradient id="castleRoof" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f9c2cf" />
+              <stop offset="55%" stop-color="#e593a8" />
+              <stop offset="100%" stop-color="#c96f87" />
+            </linearGradient>
+            <linearGradient id="castleGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff0b8" />
+              <stop offset="50%" stop-color="#dcae51" />
+              <stop offset="100%" stop-color="#b47b27" />
+            </linearGradient>
+          </defs>
+
+          <!-- Center Tall Spire -->
+          <rect x="174" y="72" width="72" height="106" fill="url(#castleWall)" stroke="#d9a85a" stroke-width="1.6" />
+          <polygon points="166,76 210,12 254,76" fill="url(#castleRoof)" stroke="url(#castleGold)" stroke-width="2" />
+          <circle cx="210" cy="11" r="3.5" fill="#fff0b8" stroke="#b68029" stroke-width="1" />
+          <line x1="210" y1="0" x2="210" y2="10" stroke="#c89238" stroke-width="2" />
+          <polygon class="castle-flag" points="210,1 229,6 210,11" fill="#f29cb2" />
+          <!-- Rose window on center spire -->
+          <circle cx="210" cy="108" r="11" fill="#fff5df" stroke="#d9a85a" stroke-width="1.8" />
+          <circle cx="210" cy="108" r="5" fill="#f6c7d4" />
+
+          <!-- Left & Right Mid Towers -->
+          <rect x="86" y="110" width="58" height="120" fill="url(#castleWall)" stroke="#d9a85a" stroke-width="1.6" />
+          <polygon points="79,112 115,50 151,112" fill="url(#castleRoof)" stroke="url(#castleGold)" stroke-width="2" />
+          <polygon class="castle-flag" points="115,41 129,45 115,49" fill="#f29cb2" />
+
+          <rect x="276" y="110" width="58" height="120" fill="url(#castleWall)" stroke="#d9a85a" stroke-width="1.6" />
+          <polygon points="269,112 305,50 341,112" fill="url(#castleRoof)" stroke="url(#castleGold)" stroke-width="2" />
+          <polygon class="castle-flag" points="305,41 319,45 305,49" fill="#f29cb2" />
+
+          <!-- Outer Flanking Turrets -->
+          <rect x="20" y="164" width="56" height="270" fill="url(#castleWall)" stroke="#d9a85a" stroke-width="1.6" />
+          <polygon points="14,166 48,104 82,166" fill="url(#castleRoof)" stroke="url(#castleGold)" stroke-width="2" />
+          <rect x="344" y="164" width="56" height="270" fill="url(#castleWall)" stroke="#d9a85a" stroke-width="1.6" />
+          <polygon points="338,166 372,104 406,166" fill="url(#castleRoof)" stroke="url(#castleGold)" stroke-width="2" />
+
+          <!-- Main Castle Body -->
+          <rect x="66" y="172" width="288" height="262" fill="url(#castleWall)" stroke="url(#castleGold)" stroke-width="2" />
+          <path d="M66 172 h24 v-12 h24 v12 h24 v-12 h24 v12 h24 v-12 h24 v12 h24 v-12 h24 v12 h24 v-12 h24 v12 h24" fill="none" stroke="url(#castleGold)" stroke-width="2.5" />
+
+          <!-- Glowing Arched Windows -->
+          <path d="M39 245 a9 9 0 0 1 18 0 v24 h-18 z" fill="#fff3d6" stroke="#d9a85a" stroke-width="1.6" />
+          <path d="M363 245 a9 9 0 0 1 18 0 v24 h-18 z" fill="#fff3d6" stroke="#d9a85a" stroke-width="1.6" />
+          <path d="M106 150 a9 9 0 0 1 18 0 v20 h-18 z" fill="#fff3d6" stroke="#d9a85a" stroke-width="1.6" />
+          <path d="M296 150 a9 9 0 0 1 18 0 v20 h-18 z" fill="#fff3d6" stroke="#d9a85a" stroke-width="1.6" />
+
+          <!-- Climbing Floral Blossoms on Castle Corners -->
+          <g fill="#f19fb4" opacity="0.9">
+            <circle cx="72" cy="186" r="6" />
+            <circle cx="82" cy="194" r="5" fill="#f9cbd7" />
+            <circle cx="68" cy="202" r="5" />
+            <circle cx="348" cy="186" r="6" />
+            <circle cx="338" cy="194" r="5" fill="#f9cbd7" />
+            <circle cx="352" cy="202" r="5" />
+          </g>
+        </svg>
+
+        <!-- Castle Archway Portal containing The Venue Card + 3D Swinging Doors -->
+        <div class="castle-archway">
+          <div class="archway-glow" aria-hidden="true"></div>
+          <div class="venue-reveal">
+            <h2 class="section-heading venue-heading">The Venue</h2>
+
+            <div class="venue-card">
+              <svg class="venue-bow venue-bow--left" viewBox="0 0 60 50" aria-hidden="true">
+                <path d="M28 24 C12 4, 2 18, 12 28 C18 34, 25 28, 28 25 Z" fill="#f3b1c2" stroke="#d8869c" stroke-width="1.2" />
+                <path d="M32 24 C48 4, 58 18, 48 28 C42 34, 35 28, 32 25 Z" fill="#f3b1c2" stroke="#d8869c" stroke-width="1.2" />
+                <path d="M27 26 L18 46 L25 42 L30 28 Z" fill="#e692a8" />
+                <path d="M33 26 L42 46 L35 42 L30 28 Z" fill="#e692a8" />
+                <circle cx="30" cy="24" r="4" fill="#fbd2dc" />
+              </svg>
+              <svg class="venue-bow venue-bow--right" viewBox="0 0 60 50" aria-hidden="true">
+                <path d="M28 24 C12 4, 2 18, 12 28 C18 34, 25 28, 28 25 Z" fill="#f3b1c2" stroke="#d8869c" stroke-width="1.2" />
+                <path d="M32 24 C48 4, 58 18, 48 28 C42 34, 35 28, 32 25 Z" fill="#f3b1c2" stroke="#d8869c" stroke-width="1.2" />
+                <path d="M27 26 L18 46 L25 42 L30 28 Z" fill="#e692a8" />
+                <path d="M33 26 L42 46 L35 42 L30 28 Z" fill="#e692a8" />
+                <circle cx="30" cy="24" r="4" fill="#fbd2dc" />
+              </svg>
+
+              <svg class="venue-butterfly" viewBox="0 0 46 42" width="32" height="28" aria-hidden="true">
+                <path d="M22 20 C13 6, 2 8, 5 20 C8 29, 17 26, 22 23 Z" fill="#f6d280" stroke="#b9832f" stroke-width="1.2" />
+                <path d="M24 20 C33 6, 44 8, 41 20 C38 29, 29 26, 24 23 Z" fill="#f6d280" stroke="#b9832f" stroke-width="1.2" />
+                <ellipse cx="23" cy="22" rx="1.6" ry="6.5" fill="#9d6c21" />
+              </svg>
+
+              <h3 class="venue-name">Luxury Garden Venue</h3>
+              <p class="venue-address">
+                Address: 18, Avenue des Jardins de Rose, Quartier des Lumières
+              </p>
+            </div>
+          </div>
+
+          <div class="castle-door castle-door--left" aria-hidden="true">
+            <div class="door-panel">
+              <div class="door-inset"></div>
+              <span class="door-handle"></span>
+            </div>
+          </div>
+          <div class="castle-door castle-door--right" aria-hidden="true">
+            <div class="door-panel">
+              <div class="door-inset"></div>
+              <span class="door-handle"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DRESS CODE -->
+    <section class="section dresscode-section reveal-section">
+      <h2 class="section-heading">Dress Code</h2>
+      <p class="dresscode-note">
+        We kindly ask guests to avoid deep red and maroon attire for the celebration.
+      </p>
+
+      <div class="bow-divider" aria-hidden="true">
+        <span class="bow-divider-line"></span>
+        <svg viewBox="0 0 110 46" width="88" height="36" class="bow-divider-svg">
+          <g transform="translate(8, 2)">
+            <path d="M22 20 C10 4, 2 14, 10 23 C15 28, 20 23, 22 21 Z" fill="#f4b3c3" stroke="#d48399" stroke-width="1.2" />
+            <path d="M26 20 C38 4, 46 14, 38 23 C33 28, 28 23, 26 21 Z" fill="#f4b3c3" stroke="#d48399" stroke-width="1.2" />
+            <path d="M21 22 L15 40 L21 36 L24 24 Z" fill="#e894aa" />
+            <path d="M27 22 L33 40 L27 36 L24 24 Z" fill="#e894aa" />
+            <circle cx="24" cy="20" r="3.6" fill="#fbd2dc" />
+          </g>
+          <g transform="translate(54, 2)">
+            <path d="M22 20 C10 4, 2 14, 10 23 C15 28, 20 23, 22 21 Z" fill="#f4b3c3" stroke="#d48399" stroke-width="1.2" />
+            <path d="M26 20 C38 4, 46 14, 38 23 C33 28, 28 23, 26 21 Z" fill="#f4b3c3" stroke="#d48399" stroke-width="1.2" />
+            <path d="M21 22 L15 40 L21 36 L24 24 Z" fill="#e894aa" />
+            <path d="M27 22 L33 40 L27 36 L24 24 Z" fill="#e894aa" />
+            <circle cx="24" cy="20" r="3.6" fill="#fbd2dc" />
+          </g>
+        </svg>
+        <span class="bow-divider-line"></span>
+      </div>
+
+      <div class="dresscode-grid">
+        <button type="button" class="dresscode-item interactive-outfit">
+          <span class="outfit-art-wrap">
+            <img
+              src="assets/girl-dress.jpg"
+              alt="Pastel pink fluffy tulle dress with satin bow"
+              class="outfit-art"
+            />
+          </span>
+          <span class="outfit-title">For girls:</span>
+          <span class="outfit-desc">Pretty dresses, bows, and a touch of sparkle!</span>
+        </button>
+
+        <button type="button" class="dresscode-item interactive-outfit">
+          <span class="outfit-art-wrap">
+            <img
+              src="assets/boy-suit.jpg"
+              alt="Beige suit jacket with crisp white shirt and pink bow tie"
+              class="outfit-art"
+            />
+          </span>
+          <span class="outfit-title">For boys:</span>
+          <span class="outfit-desc">Smart and elegant. A bow tie is optional.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. CONFIRM YOUR ATTENDANCE (RSVP) -->
+    <section class="section rsvp-section reveal-section">
+      <div class="rsvp-gold-card">
+        <div class="rsvp-crown-crest" aria-hidden="true">
+          <svg viewBox="0 0 120 62" width="104" height="54">
+            <path d="M36 46 L42 18 L54 30 L60 12 L66 30 L78 18 L84 46 Z" fill="#f1cc75" stroke="#a67222" stroke-width="1.6" />
+            <circle cx="42" cy="15" r="3" fill="#fff2c2" />
+            <circle cx="60" cy="9" r="3.8" fill="#fff2c2" />
+            <circle cx="78" cy="15" r="3" fill="#fff2c2" />
+            <circle cx="24" cy="44" r="9" fill="#f2a4b6" />
+            <circle cx="24" cy="43" r="4.5" fill="#fad5de" />
+            <circle cx="96" cy="44" r="9" fill="#f2a4b6" />
+            <circle cx="96" cy="43" r="4.5" fill="#fad5de" />
+            <circle cx="60" cy="36" r="4" fill="#df5b88" stroke="#fff0b8" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <h2 class="section-heading section-heading--rsvp">Confirm Your Attendance</h2>
+        <p class="rsvp-copy">
+          To help us prepare for a joyful celebration, kindly confirm your attendance.
+        </p>
+
+        <button id="open-rsvp-btn" class="gold-cta-btn gold-cta-btn--shimmer" type="button">RSVP</button>
+        <p id="rsvp-status-pill" class="rsvp-status-pill" hidden></p>
+      </div>
+    </section>
+
+    <!-- 8. THE LOCATION -->
+    <section class="section location-section reveal-section">
+      <div class="heart-emblem-divider" aria-hidden="true">
+        <span class="bow-divider-line"></span>
+        <svg viewBox="0 0 64 56" width="52" height="44">
+          <path
+            d="M32 49 C12 36, 4 22, 12 12 C19 4, 29 9, 32 16 C35 9, 45 4, 52 12 C60 22, 52 36, 32 49 Z"
+            fill="#f29cb2"
+            stroke="#d9a64d"
+            stroke-width="3"
+          />
+          <path d="M22 18 Q26 14 29 19" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+        </svg>
+        <span class="bow-divider-line"></span>
+      </div>
+
+      <h2 class="section-heading">The Location</h2>
+
+      <div class="location-card">
+        <div class="location-map-art" aria-hidden="true">
+          <svg viewBox="0 0 340 150" class="map-svg">
+            <rect width="340" height="150" rx="14" fill="#fdf4f6" />
+            <path d="M0 98 Q120 74 220 96 T340 72" fill="none" stroke="#f4d6de" stroke-width="16" />
+            <path d="M88 0 Q112 72 170 150" fill="none" stroke="#f4d6de" stroke-width="12" />
+            <path d="M250 0 Q232 82 276 150" fill="none" stroke="#f4d6de" stroke-width="10" />
+            <circle cx="52" cy="48" r="18" fill="#e5eedf" />
+            <circle cx="290" cy="44" r="22" fill="#e5eedf" />
+            <circle cx="68" cy="126" r="14" fill="#e5eedf" />
+            <g transform="translate(170, 62)" class="map-pin-pulse">
+              <circle cx="0" cy="24" r="16" fill="#f19fb4" opacity="0.25" class="pin-ring" />
+              <path d="M0 -30 C13 -30, 22 -20, 22 -8 C22 7, 0 26, 0 26 C0 26, -22 7, -22 -8 C-22 -20, -13 -30, 0 -30 Z" fill="#e57f9a" stroke="#d5a045" stroke-width="2.5" />
+              <circle cx="0" cy="-9" r="7" fill="#fff7f9" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="location-venue-title">Luxury Garden Venue</p>
+        <p class="location-address">18, Avenue des Jardins de Rose, Quartier des Lumières</p>
+
+        <div class="location-actions">
+          <a
+            class="location-map-link"
+            href="https://maps.google.com/?q=18+Avenue+des+Jardins+de+Rose"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in Maps
+          </a>
+          <button type="button" id="copy-address-btn" class="location-copy-btn">
+            Copy Address
+          </button>
+        </div>
+      </div>
+
+      <footer class="invitation-footer">
+        <p>With love &amp; pixie dust — Mary’s 5th Birthday</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Floating Bottom-Right Gold Audio Pause/Play Control -->
+  <button
+    id="audio-toggle-btn"
+    class="audio-toggle-btn"
+    type="button"
+    aria-label="Pause background music"
+    title="Toggle music"
+    hidden
+  >
+    <span class="audio-icon audio-icon--pause" id="audio-icon-pause">
+      <span></span><span></span>
+    </span>
+    <span class="audio-icon audio-icon--play" id="audio-icon-play" hidden>▶</span>
+  </button>
+
+  <!-- RSVP Modal Dialog -->
+  <div id="rsvp-modal" class="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="rsvp-modal-title" hidden>
+    <div class="rsvp-modal-backdrop" id="rsvp-backdrop"></div>
+    <div class="rsvp-modal-card">
+      <button id="close-rsvp-btn" class="rsvp-close-btn" type="button" aria-label="Close RSVP dialog">&times;</button>
+      <h3 id="rsvp-modal-title" class="section-heading section-heading--modal">Confirm Attendance</h3>
+      <p class="rsvp-modal-subtitle">We would be delighted to celebrate with you!</p>
+
+      <form id="rsvp-form" class="rsvp-form">
+        <label class="rsvp-field">
+          <span>Guest Name</span>
+          <input type="text" id="guest-name" name="guestName" required placeholder="e.g., Princess Sophia &amp; Family" />
+        </label>
+
+        <div class="rsvp-field">
+          <span>Will you attend?</span>
+          <div class="rsvp-radio-group">
+            <label class="rsvp-radio">
+              <input type="radio" name="attending" value="yes" checked />
+              <span>Joyfully Accepts</span>
+            </label>
+            <label class="rsvp-radio">
+              <input type="radio" name="attending" value="no" />
+              <span>Regretfully Declines</span>
+            </label>
+          </div>
+        </div>
+
+        <label class="rsvp-field" id="guests-count-field">
+          <span>Number of Guests</span>
+          <select id="guest-count" name="guestCount">
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5+">5+ Guests</option>
+          </select>
+        </label>
+
+        <label class="rsvp-field">
+          <span>Sweet Note / Dietary Wishes (Optional)</span>
+          <textarea id="guest-note" name="guestNote" rows="2" placeholder="Happy 5th Birthday, Mary!"></textarea>
+        </label>
+
+        <button type="submit" class="gold-cta-btn gold-cta-btn--shimmer gold-cta-btn--full">Send RSVP</button>
+      </form>
+
+      <div id="rsvp-success" class="rsvp-success" hidden>
+        <div class="rsvp-success-crown" aria-hidden="true">👑</div>
+        <h4 class="rsvp-success-title">Thank You!</h4>
+        <p id="rsvp-success-msg"></p>
+        <button id="rsvp-done-btn" class="gold-cta-btn" type="button">Back to Invitation</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
